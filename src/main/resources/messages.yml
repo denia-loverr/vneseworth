@@ -1,0 +1,8 @@
+sold: '&a+$<money>'
+returned: '&cĐã trả lại vật phẩm không bán được.'
+failed: '&cKhông thể bán. Đã trả lại vật phẩm.'
+pending: '&cChưa xác nhận thanh toán. Hãy báo quản trị viên.'
+denied: '&cBạn không có quyền.'
+player: '&cChỉ người chơi mới dùng được.'
+creative: '&cHãy chuyển sang chế độ sinh tồn.'
+empty: '&cKhông tìm thấy vật phẩm.'

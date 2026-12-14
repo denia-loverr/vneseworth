@@ -1,0 +1,8 @@
+sold: entity.experience_orb.pickup
+returned: entity.villager.no
+failed: entity.villager.no
+pending: entity.villager.no
+denied: entity.villager.no
+player: entity.villager.no
+creative: entity.villager.no
+empty: entity.villager.no

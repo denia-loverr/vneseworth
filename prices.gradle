@@ -1,0 +1,41 @@
+// Registry snapshot: misode/mcmeta, tag 26.4-registries, item/data.json
+def rates = [dirt:1, cobblestone:0.10, stone:0.10, sand:0.25, gravel:0.25, bamboo:0.10,
+    wheat:1, sugar_cane:1.50, cactus:1, pumpkin:2, melon_slice:0.30, melon:2.70, potato:1, carrot:1,
+    rotten_flesh:0.50, bone:2, bone_meal:0.66, bone_block:5.94, gunpowder:3, string:1, spider_eye:1,
+    leather:2, feather:0.50, blaze_rod:8, blaze_powder:4, ender_pearl:4, slime_ball:2, slime_block:18,
+    iron_ingot:5, gold_ingot:8, copper_ingot:1, raw_iron:4, raw_gold:6, raw_copper:0.75,
+    emerald:10, diamond:100, netherite_ingot:1000, netherite_scrap:240, ancient_debris:220,
+    coal:1, redstone:0.50, lapis_lazuli:1, quartz:2, amethyst_shard:2, obsidian:5, crying_obsidian:8,
+    iron_nugget:0.55, gold_nugget:0.88, copper_nugget:0.11, paper:1.5, book:6, stick:0.15,
+    hay_block:9, elytra:1500, nether_star:300, beacon:320, totem_of_undying:100, trident:100,
+    shulker_shell:40, shulker_box:80, dragon_egg:0, echo_shard:30, enchanted_golden_apple:200]
+['iron','gold','copper','emerald','diamond','netherite','coal','redstone','lapis','raw_iron','raw_gold','raw_copper'].each { id ->
+    rates[id+'_block']=9*(rates[id+'_ingot'] ?: rates[id] ?: rates.lapis_lazuli)
+}
+def defaults = { id ->
+    if (rates.containsKey(id)) return rates[id]
+    if (id ==~ /.*(spawn_egg|command_block|command_block_minecart|structure_block|structure_void|barrier|debug_stick|jigsaw|test_block|test_instance_block|bedrock|knowledge_book|spawner|trial_spawner|vault|end_portal_frame|suspicious_sand|suspicious_gravel|reinforced_deepslate|budding_amethyst|infested_.*|petrified_oak_slab|farmland|dirt_path|.*_map|written_book|enchanted_book|bundle|potion|tipped_arrow|player_head|_air)$/ || id in ['air','light','frogspawn','fire','moving_piston']) return 0
+    if (id.endsWith('_shulker_box')) return 80
+    if (id.endsWith('_ore')) return [diamond:75, emerald:8, gold:5, iron:3, copper:2, lapis:4, redstone:2, quartz:1, coal:1].find { k,v -> id.contains(k) }?.value ?: 0.5
+    if (id ==~ /.*_(log|wood|stem|hyphae)/) return 1.50
+    if (id.endsWith('_planks')) return 0.37
+    if (id ==~ /.*_(leaves|seeds|button|carpet|slab|pressure_plate)/) return 0.05
+    if (id ==~ /.*_(sword|pickaxe|shovel|axe|hoe|helmet|chestplate|leggings|boots|spear)/) return [netherite:950, diamond:80, iron:4, golden:6, copper:0.8, leather:2].find { k,v -> id.startsWith(k) }?.value ?: 0.25
+    if (id.startsWith('music_disc_') || id.endsWith('smithing_template')) return 25
+    if (id ==~ /.*(salmon|cod|chicken|beef|mutton|porkchop|rabbit|bread|apple|berries|kelp|wool|honeycomb)/) return 0.50
+    if (id ==~ /.*(brick|terracotta|concrete|glass|door|fence|boat|sign|stairs|quartz|amethyst|copper).*/) return 0.25
+    return 0.10
+}
+tasks.register('generatePrices') {
+    inputs.files('prices.gradle','items-26.4.txt')
+    outputs.file('build/generated/prices.yml')
+    doLast {
+        def ids=file('items-26.4.txt').readLines('UTF-8')
+        assert ids.size()==1686 && ids.toSet().size()==ids.size()
+        file('build/generated/prices.yml').withWriter('UTF-8') { out ->
+            out.println '# Minecraft 26.4 | Giá một vật phẩm, 0 = không bán.'
+            ids.each { id -> out.println "'${id}': ${defaults(id)}" }
+        }
+    }
+}
+processResources { from(generatePrices) }

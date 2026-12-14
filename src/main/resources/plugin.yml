@@ -1,0 +1,12 @@
+name: vneseworth
+version: '1.0'
+main: vn.worth.Worth
+api-version: '26.1'
+folia-supported: true
+depend: [Vault]
+softdepend: [ViaVersion, vneseeco]
+commands:
+  worth: {}
+  sell: {}
+permissions:
+  vneseworth.gui: {default: op}
