@@ -128,7 +128,10 @@ final class Catalog implements Listener {
             item.editMeta(meta -> {
                 meta.displayName(text(name,TextColor.color(0x74F6B1)).decoration(TextDecoration.ITALIC,false));
                 List<Component> lines=new ArrayList<>();
-                for(int i=0;i<options.size();i++) lines.add(text((selected<0?"":"• ")+options.get(i),i==selected?GREEN:WHITE).decoration(TextDecoration.ITALIC,false));
+                for (int i = 0; i < options.size(); i++) {
+                    lines.add(text((selected < 0 ? "" : "• ") + options.get(i), i == selected ? TextColor.color(0x74F6B1) : WHITE)
+                            .decoration(TextDecoration.ITALIC, false));
+                }
                 meta.lore(lines);
             });
             inv.setItem(slot,item);
